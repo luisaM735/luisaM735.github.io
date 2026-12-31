@@ -8,6 +8,11 @@
 /*--------------------------------------------------------------
 # General
 --------------------------------------------------------------*/
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
 body {
   font-family: "Courier", sans-serif;
   color: #fff;
@@ -51,12 +56,15 @@ h1, h2, h3, h4, h5, h6 {
 --------------------------------------------------------------*/
 #header {
   transition: ease-in-out 0s;
-  position: relative;
-  height: 100vh;
+  position: fixed;
+  height: 90px;
   display: flex;
   align-items: center;
   z-index: 997;
-  overflow-y: auto;
+  left: 0;
+  top: 0;
+  right: 0;
+  background: #09203a;
 }
 
 #header * {
@@ -149,18 +157,11 @@ h1, h2, h3, h4, h5, h6 {
 
 @media (max-width: 992px) {
   #header h1 {
-    font-size: 36px;
-  }
-  #header h2 {
-    font-size: 20px;
-    line-height: 30px;
-  }
-  #header .social-links {
-    margin-top: 15px;
+    font-size: 26px;
   }
   #header .container {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     align-items: center;
   }
 }
@@ -300,7 +301,8 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* Header Top */
-#header.header-top {
+#header.header-top,
+#header {
   height: 90px;
   position: fixed;
   left: 0;
@@ -313,26 +315,134 @@ h1, h2, h3, h4, h5, h6 {
   display: none;
 }
 
+#header h1,
 #header.header-top h1 {
   margin-right: auto;
   font-size: 30px;
 }
 
+#header .container,
 #header.header-top .container {
   display: flex;
   align-items: center;
 }
 
+#header .nav-menu,
 #header.header-top .nav-menu {
   margin: 0;
 }
 
 @media (max-width: 768px) {
+  html {
+    scroll-padding-top: 60px;
+  }
+  #header,
   #header.header-top {
     height: 60px;
   }
+  #header h1,
   #header.header-top h1 {
     font-size: 26px;
+  }
+}
+
+/*--------------------------------------------------------------
+# Home
+--------------------------------------------------------------*/
+#home.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 90px;
+}
+
+#home.hero h1 {
+  font-size: 48px;
+  margin-top: 0;
+  padding: 0;
+  line-height: 1;
+  font-weight: 700;
+  font-family: "Courier", sans-serif;
+}
+
+#home.hero h1 a,
+#home.hero h1 a:hover {
+  color: #dee2e6;
+  line-height: 1;
+  display: inline-block;
+}
+
+#home.hero h2 {
+  font-size: 24px;
+  margin-top: 20px;
+  color: #0000FF;
+}
+
+#home.hero h2 span {
+  color: #0000FF;
+  border-bottom: 2px solid #0000FF;
+  padding-bottom: 6px;
+}
+
+#home.hero .recruit h3 {
+  line-height: 1;
+  display: inline-block;
+  padding-bottom: 30px;
+}
+
+#home.hero .dot {
+  height: 20px;
+  width: 20px;
+  background-color: red;
+  border-radius: 50%;
+  display: inline-block;
+  animation: blink 2s linear infinite;
+}
+
+#home.hero .social-links {
+  margin-top: 40px;
+  display: flex;
+}
+
+#home.hero .social-links a {
+  font-size: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  line-height: 1;
+  margin-right: 8px;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+}
+
+#home.hero .social-links a:hover {
+  background: #0000FF;
+}
+
+@media (max-width: 992px) {
+  #home.hero h1 {
+    font-size: 36px;
+  }
+  #home.hero h2 {
+    font-size: 20px;
+    line-height: 30px;
+  }
+  #home.hero .social-links {
+    margin-top: 15px;
+  }
+  #home.hero .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+@media (max-width: 768px) {
+  #home.hero {
+    padding-top: 60px;
   }
 }
 
@@ -340,20 +450,12 @@ h1, h2, h3, h4, h5, h6 {
 # Sections General
 --------------------------------------------------------------*/
 section {
-  overflow: hidden;
-  position: absolute;
+  overflow: visible;
+  position: relative;
   width: 100%;
-  top: 140px;
-  bottom: 100%;
-  opacity: 0;
-  z-index: 2;
-}
-
-section.section-show {
-  top: 70px;
-  bottom: auto;
   opacity: 1;
-  padding-bottom: 0px;
+  z-index: 2;
+  padding: 70px 0 40px;
 }
 
 section .container {
@@ -363,10 +465,7 @@ section .container {
 
 @media (max-width: 768px) {
   section {
-    top: 120px;
-  }
-  section.section-show {
-    top: 80px;
+    padding-top: 50px;
   }
 }
 
@@ -1142,6 +1241,12 @@ section .container {
 
 .contact .comment .placeholder{
   border: 1px sold black;
+}
+
+.contact .comment textarea {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .contact .comment input[type="submit"]{;

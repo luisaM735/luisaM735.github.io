@@ -7,61 +7,84 @@
 !(function($) {
   "use strict";
 
-  // Nav Menu
-  $(document).on('click', '.nav-menu a, .mobile-nav a', function(e) {
-    if (location.pathname.replace(/^\//, '') == this.pathname.replace(/^\//, '') && location.hostname == this.hostname) {
-      var hash = this.hash;
-      var target = $(hash);
-      if (target.length) {
-        e.preventDefault();
+  function closeMobileNav() {
+    if ($('body').hasClass('mobile-nav-active')) {
+      $('body').removeClass('mobile-nav-active');
+      $('.mobile-nav-toggle i').toggleClass('icofont-navigation-menu icofont-close');
+      $('.mobile-nav-overly').fadeOut();
+    }
+  }
 
-        if ($(this).parents('.nav-menu, .mobile-nav').length) {
-          $('.nav-menu .active, .mobile-nav .active').removeClass('active');
-          $(this).closest('li').addClass('active');
-        }
+  function setActiveNav(hash) {
+    if (!hash) {
+      return;
+    }
+    $('.nav-menu .active, .mobile-nav .active').removeClass('active');
+    $('.nav-menu, .mobile-nav').find('a[href="' + hash + '"]').parent('li').addClass('active');
+  }
 
-        if (hash == '#header') {
-          $('#header').removeClass('header-top');
-          $("section").removeClass('section-show');
-          return;
-        }
+  function scrollToHash(hash, updateHistory) {
+    var target = document.querySelector(hash);
+    if (!target) {
+      return false;
+    }
 
-        if (!$('#header').hasClass('header-top')) {
-          $('#header').addClass('header-top');
-          setTimeout(function() {
-            $("section").removeClass('section-show');
-            $(hash).addClass('section-show');
-          }, 350);
-        } else {
-          $("section").removeClass('section-show');
-          $(hash).addClass('section-show');
-        }
+    target.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start'
+    });
+    setActiveNav(hash);
 
-        if ($('body').hasClass('mobile-nav-active')) {
-          $('body').removeClass('mobile-nav-active');
-          $('.mobile-nav-toggle i').toggleClass('icofont-navigation-menu icofont-close');
-          $('.mobile-nav-overly').fadeOut();
-        }
+    if (updateHistory && history.replaceState) {
+      history.replaceState(null, '', hash);
+    }
 
-        return false;
+    return true;
+  }
 
-      }
+  // Nav Menu: keep every section on this page and scroll to it
+  $(document).on('click', '.nav-menu a, .mobile-nav a, #header h1 a, #home a[href^="#"]', function(e) {
+    var href = $(this).attr('href') || '';
+    if (href.charAt(0) !== '#') {
+      return;
+    }
+
+    if ($(href).length) {
+      e.preventDefault();
+      closeMobileNav();
+      window.requestAnimationFrame(function() {
+        scrollToHash(href, true);
+      });
     }
   });
 
-  // Activate/show sections on load with hash links
+  // Jump to a section when the page is opened with a hash such as #about
   if (window.location.hash) {
     var initial_nav = window.location.hash;
     if ($(initial_nav).length) {
-      $('#header').addClass('header-top');
-      $('.nav-menu .active, .mobile-nav .active').removeClass('active');
-      $('.nav-menu, .mobile-nav').find('a[href="' + initial_nav + '"]').parent('li').addClass('active');
       setTimeout(function() {
-        $("section").removeClass('section-show');
-        $(initial_nav).addClass('section-show');
-      }, 350);
+        scrollToHash(initial_nav, false);
+      }, 50);
     }
   }
+
+  // Highlight the nav item for the section currently in view
+  $(window).on('scroll', function() {
+    var scrollPos = $(window).scrollTop() + 120;
+    var current = '#home';
+
+    $('section[id]').each(function() {
+      if ($(this).offset().top <= scrollPos) {
+        current = '#' + this.id;
+      }
+    });
+
+    if ($(window).scrollTop() + $(window).height() >= $(document).height() - 8) {
+      current = '#contacts';
+    }
+
+    setActiveNav(current);
+  });
 
   // Mobile Navigation
   if ($('.nav-menu').length) {
