@@ -8,6 +8,10 @@
 /*--------------------------------------------------------------
 # General
 --------------------------------------------------------------*/
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: "Courier", sans-serif;
   color: #fff;
@@ -341,19 +345,11 @@ h1, h2, h3, h4, h5, h6 {
 --------------------------------------------------------------*/
 section {
   overflow: hidden;
-  position: absolute;
+  position: relative;
   width: 100%;
-  top: 140px;
-  bottom: 100%;
-  opacity: 0;
-  z-index: 2;
-}
-
-section.section-show {
-  top: 70px;
-  bottom: auto;
   opacity: 1;
-  padding-bottom: 0px;
+  z-index: 2;
+  scroll-margin-top: 100px;
 }
 
 section .container {
@@ -363,10 +359,7 @@ section .container {
 
 @media (max-width: 768px) {
   section {
-    top: 120px;
-  }
-  section.section-show {
-    top: 80px;
+    scroll-margin-top: 70px;
   }
 }
 

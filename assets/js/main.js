@@ -22,29 +22,23 @@
 
         if (hash == '#header') {
           $('#header').removeClass('header-top');
-          $("section").removeClass('section-show');
-          return;
+        } else {
+          $('#header').addClass('header-top');
         }
 
-        if (!$('#header').hasClass('header-top')) {
-          $('#header').addClass('header-top');
-          setTimeout(function() {
-            $("section").removeClass('section-show');
-            $(hash).addClass('section-show');
-          }, 350);
-        } else {
-          $("section").removeClass('section-show');
-          $(hash).addClass('section-show');
+        if (location.hash !== hash) {
+          location.hash = hash;
         }
+
+        window.requestAnimationFrame(function() {
+          target[0].scrollIntoView({ behavior: 'auto', block: 'start' });
+        });
 
         if ($('body').hasClass('mobile-nav-active')) {
           $('body').removeClass('mobile-nav-active');
           $('.mobile-nav-toggle i').toggleClass('icofont-navigation-menu icofont-close');
           $('.mobile-nav-overly').fadeOut();
         }
-
-        return false;
-
       }
     }
   });
@@ -57,9 +51,8 @@
       $('.nav-menu .active, .mobile-nav .active').removeClass('active');
       $('.nav-menu, .mobile-nav').find('a[href="' + initial_nav + '"]').parent('li').addClass('active');
       setTimeout(function() {
-        $("section").removeClass('section-show');
-        $(initial_nav).addClass('section-show');
-      }, 350);
+        $(initial_nav)[0].scrollIntoView();
+      }, 0);
     }
   }
 
