@@ -33,11 +33,11 @@ body::before {
 }
 
 a {
-  color: #0000FF;
+  color: #37fe06;
 }
 
 a:hover {
-  color: #0000FF;
+  color: #37fe06;
   text-decoration: none;
 }
 
@@ -144,7 +144,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 #header .social-links a:hover {
-  background: #0000FF;
+  background: #37fe06;
 }
 
 @media (max-width: 992px) {
@@ -200,7 +200,7 @@ h1, h2, h3, h4, h5, h6 {
   height: 2px;
   bottom: -4px;
   left: 0;
-  background-color: #0000FF;
+  background-color: #37fe06;
   visibility: hidden;
   width: 0px;
   transition: all 0.3s ease-in-out 0s;
@@ -212,7 +212,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .nav-menu a:hover, .nav-menu .active > a, .nav-menu li:hover > a {
-  color: #0000FF;
+  color: #37fe06;
   text-decoration: none;
 }
 
@@ -269,7 +269,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .mobile-nav a:hover, .mobile-nav .active > a, .mobile-nav li:hover > a {
-  color: #0000FF;
+  color: #37fe06;
   text-decoration: none;
 }
 
@@ -407,7 +407,7 @@ section .container {
 .about-me .content h3 {
   font-weight: 700;
   font-size: 26px;
-  color: #0000FF;
+  color: #37fe06;
 }
 
 .about-me .content ul {
@@ -469,7 +469,7 @@ section .container {
   font-size: 24px;
   background: rgba(255, 255, 255, 0.1);
   padding: 12px;
-  color: #0000FF;
+  color: #37fe06;
   border-radius: 50px;
 }
 
@@ -531,7 +531,7 @@ section .container {
   width: 1px;
   height: 10px;
   transition: .9s;
-  background-color: #0000FF;
+  background-color: #37fe06;
 }
 
 /*--------------------------------------------------------------
@@ -639,7 +639,7 @@ section .container {
 }
 
 .testimonials .owl-dot.active {
-  background-color: #0000FF !important;
+  background-color: #37fe06 !important;
 }
 
 @media (max-width: 767px) {
@@ -672,7 +672,7 @@ section .container {
   font-weight: 600;
   text-transform: uppercase;
   font-family: "Poppins", sans-serif;
-  color: #0000FF;
+  color: #37fe06;
   margin-bottom: 10px;
 }
 
@@ -705,8 +705,8 @@ section .container {
   border-radius: 50px;
   left: -9px;
   top: 0;
-  background: #0000FF;
-  border: 2px solid #0000FF;
+  background: #37fe06;
+  border: 2px solid #37fe06;
 }
 
 /*--------------------------------------------------------------
@@ -724,7 +724,7 @@ section .container {
   margin: 0 auto;
   width: 64px;
   height: 64px;
-  background: #0000FF;
+  background: #37fe06;
   border-radius: 5px;
   transition: all .3s ease-out 0s;
   align-items: center;
@@ -769,7 +769,7 @@ section .container {
 
 .services .icon-box:hover {
   background: #042e5f;
-  border-color: #0000FF;
+  border-color: #37fe06;
 }
 
 .services .icon-box:hover .icon {
@@ -781,11 +781,11 @@ section .container {
 }
 
 .services .icon-box:hover .icon::before {
-  background: #0000FF;
+  background: #37fe06;
 }
 
 .services .icon-box:hover h4 a, .services .icon-box:hover p {
-  color: #0000FF;
+  color: #37fe06;
 }
 
 
@@ -999,7 +999,7 @@ section .container {
 
 .contact .info-box h3 {
   font-size: 20px;
-  color: #0000FF;
+  color: #37fe06;
   font-weight: 700;
   margin: 10px 0 8px 68px;
 }
@@ -1054,7 +1054,7 @@ section .container {
 .contact .php-email-form .sent-message {
   display: none;
   background: rgba(255, 255, 255, 0.08);
-  background: #0000FF;
+  background: #37fe06;
   text-align: center;
   padding: 15px;
   font-weight: 600;
@@ -1074,7 +1074,7 @@ section .container {
   width: 24px;
   height: 24px;
   margin: 0 10px -6px 0;
-  border: 3px solid #0000FF;
+  border: 3px solid #37fe06;
   border-top-color: #eee;
   -webkit-animation: animate-loading 1s linear infinite;
   animation: animate-loading 1s linear infinite;
@@ -1137,14 +1137,14 @@ section .container {
 }
 
 .contact .php-email-form button[type="submit"]:hover {
-  background: #0000FF;
+  background: #37fe06;
 }
 
 .contact .comment .placeholder{
   border: 1px sold black;
 }
 
-.contact .comment input[type="submit"]{;
+.contact .comment input[type="submit"]{
   margin: 8px 0;
   border-radius: 4px;
 }
